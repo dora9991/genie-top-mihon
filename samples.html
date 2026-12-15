@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>【見本】ジーニー トップの最初の画面｜案を見比べる</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;background:#e9eef4;color:#12355b}
+header{flex:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:12px 16px 10px;position:relative;z-index:2}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+h1{margin:0;font-size:17px}
+.lead{margin:0;font-size:12px;color:#5d6b7a}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:baseline;gap:6px;font:inherit;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid #c9d7e6;background:#f6f9fc;color:#12355b;cursor:pointer;white-space:nowrap}
+.tabs button span{font-size:12px;opacity:.85}
+.tabs button.on{background:#1e73be;border-color:#1e73be;color:#fff}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.note{margin:0;flex:1 1 280px;font-size:13px;font-weight:600}
+.tools{display:flex;gap:6px;align-items:center}
+.tools button,.tools a{font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid #c9d7e6;background:#fff;color:#12355b;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tools button.on{background:#12355b;border-color:#12355b;color:#fff}
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:14px}
+.frame{width:min(1440px,100%);height:100%;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);border-radius:12px;overflow:hidden}
+.frame.sp{width:410px;height:min(864px,100%);border-radius:30px;border:10px solid #12355b}
+iframe{display:block;border:0;width:100%;height:100%}
+footer{flex:none;padding:0 16px 10px;font-size:11px;color:#5d6b7a;text-align:center}
+.sp-only{display:none}
+@media (max-width:720px){.sp-only{display:inline}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:15px}
+  .lead{display:none}  /* スマホでは下の注記にまとめて、見本の枠を広くする */
+  .note{font-size:12px}
+  .size{display:none}
+  main{padding:0}
+  .frame{border-radius:0;box-shadow:none}
+  footer{padding:6px 12px 8px}
+}
+</style></head><body>
+<header>
+  <div class="top"><h1>トップの最初の画面　見本</h1><p class="lead">教員コミュニティジーニーのトップページの案です。本物のサイトは変わっていません。</p></div>
+  <div class="tabs" role="tablist"><button type="button" data-k="an1" data-f="an1.html" data-note="先生の悩みの吹き出しから「職員室では話せない話を、ここで。」へ"><b>案1</b><span>お悩みから</span></button><button type="button" data-k="an2" data-f="an2.html" data-note="全国の先生が、光の点と線でつながっていく"><b>案2</b><span>つながる光</span></button><button type="button" data-k="an3" data-f="an3.html" data-note="TOPICS の活動の写真が流れ、「第３の居場所」に線が引かれる"><b>案3</b><span>活動の写真</span></button><button type="button" data-k="an4" data-f="an4.html" data-note="案3 に、AI で作った短い映像のカードを足した形"><b>案4</b><span>写真と映像</span></button><button type="button" data-k="an5" data-f="an5.html" data-note="案3 に、横長の物語の映像を大きく置いた形"><b>案5</b><span>横長の物語</span></button><button type="button" data-k="an6" data-f="index.html" data-note="物語の映像を画面いっぱいに。下へ進むと、文字やサイトの中身が現れる"><b>案6</b><span>全画面の映像</span></button><button type="button" data-k="now" data-f="now.html" data-note="比べる用（いま公開しているトップ）"><b>いまのトップ</b></button></div>
+  <div class="row"><p class="note" id="note"></p>
+    <div class="tools"><span class="size"><button type="button" data-s="pc" class="on">パソコン</button> <button type="button" data-s="sp">スマホ</button></span>
+      <button type="button" id="again">▶ 最初から</button><a id="open" href="index.html" target="_blank" rel="noopener">全画面で開く ↗</a></div></div>
+</header>
+<main><div class="frame" id="frame"><iframe id="view" src="index.html" title="見本"></iframe></div></main>
+<footer><span class="sp-only">見本です（本物のサイトは変わっていません）。</span>案4〜6 の映像は AI（Sora）で作成したイメージです。</footer>
+<script>
+var view = document.getElementById('view'), frame = document.getElementById('frame'), note = document.getElementById('note'), open = document.getElementById('open');
+var tabs = [].slice.call(document.querySelectorAll('[data-k]'));
+function pick(k) {
+  var b = tabs.filter(function (x) { return x.dataset.k === k; })[0] || tabs.filter(function (x) { return x.dataset.k === 'an6'; })[0];
+  tabs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  note.textContent = b.dataset.note; open.href = b.dataset.f;
+  view.src = b.dataset.f;
+  if (history.replaceState) history.replaceState(null, '', '#' + b.dataset.k);
+  b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+tabs.forEach(function (b) { b.onclick = function () { pick(b.dataset.k); }; });
+[].slice.call(document.querySelectorAll('[data-s]')).forEach(function (b) {
+  b.onclick = function () {
+    [].slice.call(document.querySelectorAll('[data-s]')).forEach(function (x) { x.classList.toggle('on', x === b); });
+    frame.className = 'frame' + (b.dataset.s === 'sp' ? ' sp' : ''); view.src = view.src;
+  };
+});
+document.getElementById('again').onclick = function () { view.src = view.src; };
+pick((location.hash || '#an6').slice(1));
+window.addEventListener('hashchange', function () { var k = location.hash.slice(1); var on = document.querySelector('.tabs .on'); if (!on || on.dataset.k !== k) pick(k); });
+</script>
+</body></html>
