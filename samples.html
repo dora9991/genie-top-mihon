@@ -40,18 +40,18 @@ footer{flex:none;padding:0 16px 10px;font-size:11px;color:#5d6b7a;text-align:cen
 </style></head><body>
 <header>
   <div class="top"><h1>トップの最初の画面　見本</h1><p class="lead">教員コミュニティジーニーのトップページの案です。本物のサイトは変わっていません。</p></div>
-  <div class="tabs" role="tablist"><button type="button" data-k="an1" data-f="an1.html" data-note="先生の悩みの吹き出しから「職員室では話せない話を、ここで。」へ"><b>案1</b><span>お悩みから</span></button><button type="button" data-k="an2" data-f="an2.html" data-note="全国の先生が、光の点と線でつながっていく"><b>案2</b><span>つながる光</span></button><button type="button" data-k="an3" data-f="an3.html" data-note="TOPICS の活動の写真が流れ、「第３の居場所」に線が引かれる"><b>案3</b><span>活動の写真</span></button><button type="button" data-k="an4" data-f="an4.html" data-note="案3 に、AI で作った短い映像のカードを足した形"><b>案4</b><span>写真と映像</span></button><button type="button" data-k="an5" data-f="an5.html" data-note="案3 に、横長の物語の映像を大きく置いた形"><b>案5</b><span>横長の物語</span></button><button type="button" data-k="an6" data-f="index.html" data-note="物語の映像を画面いっぱいに。下へ進むと、文字やサイトの中身が現れる"><b>案6</b><span>全画面の映像</span></button><button type="button" data-k="now" data-f="now.html" data-note="比べる用（いま公開しているトップ）"><b>いまのトップ</b></button></div>
+  <div class="tabs" role="tablist"><button type="button" data-k="an1" data-f="an1.html" data-note="先生の悩みの吹き出しから「職員室では話せない話を、ここで。」へ"><b>案1</b><span>お悩みから</span></button><button type="button" data-k="an2" data-f="an2.html" data-note="全国の先生が、光の点と線でつながっていく"><b>案2</b><span>つながる光</span></button><button type="button" data-k="an3" data-f="an3.html" data-note="TOPICS の活動の写真が流れ、「第３の居場所」に線が引かれる"><b>案3</b><span>活動の写真</span></button><button type="button" data-k="an4" data-f="an4.html" data-note="案3 に、AI で作った短い映像のカードを足した形"><b>案4</b><span>写真と映像</span></button><button type="button" data-k="an5" data-f="an5.html" data-note="案3 に、横長の物語の映像を大きく置いた形"><b>案5</b><span>横長の物語</span></button><button type="button" data-k="an6" data-f="index.html" data-note="物語の映像を画面いっぱいに。下へ進むと、文字やサイトの中身が現れる"><b>案6</b><span>全画面の映像</span></button><button type="button" data-k="an7" data-f="an7.html" data-note="案1 の吹き出しで始まり、案5 の横長の物語の映像へ（管理人さんの声から）"><b>案7</b><span>お悩みから物語へ</span></button><button type="button" data-k="now" data-f="now.html" data-note="比べる用（いま公開しているトップ）"><b>いまのトップ</b></button></div>
   <div class="row"><p class="note" id="note"></p>
     <div class="tools"><span class="size"><button type="button" data-s="pc" class="on">パソコン</button> <button type="button" data-s="sp">スマホ</button></span>
-      <button type="button" id="again">▶ 最初から</button><a id="open" href="index.html" target="_blank" rel="noopener">全画面で開く ↗</a></div></div>
+      <button type="button" id="again">▶ 最初から</button><a id="open" href="an7.html" target="_blank" rel="noopener">全画面で開く ↗</a></div></div>
 </header>
-<main><div class="frame" id="frame"><iframe id="view" src="index.html" title="見本"></iframe></div></main>
-<footer><span class="sp-only">見本です（本物のサイトは変わっていません）。</span>案4〜6 の映像は AI（Sora）で作成したイメージです。</footer>
+<main><div class="frame" id="frame"><iframe id="view" title="見本"></iframe></div></main>
+<footer><span class="sp-only">見本です（本物のサイトは変わっていません）。</span>案4〜7 の映像は AI（Sora）で作成したイメージです。</footer>
 <script>
 var view = document.getElementById('view'), frame = document.getElementById('frame'), note = document.getElementById('note'), open = document.getElementById('open');
 var tabs = [].slice.call(document.querySelectorAll('[data-k]'));
 function pick(k) {
-  var b = tabs.filter(function (x) { return x.dataset.k === k; })[0] || tabs.filter(function (x) { return x.dataset.k === 'an6'; })[0];
+  var b = tabs.filter(function (x) { return x.dataset.k === k; })[0] || tabs.filter(function (x) { return x.dataset.k === 'an7'; })[0];
   tabs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   note.textContent = b.dataset.note; open.href = b.dataset.f;
   view.src = b.dataset.f;
@@ -66,7 +66,7 @@ tabs.forEach(function (b) { b.onclick = function () { pick(b.dataset.k); }; });
   };
 });
 document.getElementById('again').onclick = function () { view.src = view.src; };
-pick((location.hash || '#an6').slice(1));
+pick((location.hash || '#an7').slice(1));
 window.addEventListener('hashchange', function () { var k = location.hash.slice(1); var on = document.querySelector('.tabs .on'); if (!on || on.dataset.k !== k) pick(k); });
 </script>
 </body></html>
